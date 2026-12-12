@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luke 20:20–47 · Small Group</title>
+<!--
+  ============================================================
+  GROUP VERSION (safe to publish on Netlify).
+  TO REMOVE A DISCUSSION QUESTION: find  "QUESTION S1 · START"
+  (or S2 / S3 / D1 / D2 / D3) and delete everything down to its
+  matching "QUESTION .. · END" comment. Numbering updates itself.
+  If you delete all three in one group, also delete that group's
+  HEADING · START ... HEADING · END block.
+  ============================================================
+-->
+<style>
+  :root{
+    --ink:#2b2622; --muted:#6b625a; --bg:#faf7f2; --card:#ffffff; --line:#e6dfd4;
+    --accent:#7a2e2e; --accent-soft:#f6ebe8;
+    --ls:#5b4a8a; --ls-soft:#f0ecf8;
+    --bk:#2f6f6a; --bk-soft:#e6f2f0;
+    --gold:#8a6514; --gold-soft:#fbf4e3; --gold-line:#e9d6a6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16.5px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 18px 90px}
+  h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:#231d19}
+  h1{font-size:2.1rem;margin:.2em 0 .15em}
+  h2{font-size:1.5rem;margin:0 0 .6em;padding-bottom:.35em;border-bottom:2px solid var(--line)}
+  h2 .num{color:var(--accent);margin-right:.35em}
+  h3{font-size:1.18rem;margin:1.5em 0 .5em}
+  h4{font-size:1.02rem;margin:1.1em 0 .4em;font-family:inherit;font-weight:700}
+  p{margin:.55em 0}
+  ul,ol{margin:.4em 0 .8em;padding-left:1.35em}
+  li{margin:.28em 0}
+  a{color:var(--accent)}
+  .sub{color:var(--muted);font-size:1.05rem;margin:0}
+  .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--accent);font-weight:700}
+  .small{font-size:.88rem;color:var(--muted)}
+  .howto{font-style:italic;color:var(--muted);margin-top:-.2em}
+
+  header{padding:8px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+  nav.toc a{font-size:.88rem;text-decoration:none;color:var(--ink);background:var(--card);
+            border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+  nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+          padding:24px 24px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;
+       padding:1px 8px;border-radius:999px;vertical-align:2px;margin-right:4px;white-space:nowrap}
+  .tag.ls{background:var(--ls-soft);color:var(--ls);border:1px solid #d9d0ef}
+  .tag.bk{background:var(--bk-soft);color:var(--bk);border:1px solid #c6e2de}
+  .legend{font-size:.86rem;color:var(--muted);margin-top:10px}
+
+  /* leader-only boxes */
+  .leader{background:var(--gold-soft);border:1px solid var(--gold-line);border-left:5px solid var(--gold);
+          border-radius:10px;padding:12px 16px;margin:14px 0;font-size:.95rem}
+  .leader > .lh{display:block;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.25em}
+  .leader-banner{background:var(--gold);color:#fff;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:.92rem}
+  .leader-banner code{background:rgba(255,255,255,.2);padding:1px 6px;border-radius:4px}
+  .idchip{display:inline-block;font-size:.72rem;font-weight:800;color:var(--gold);background:var(--gold-soft);
+          border:1px solid var(--gold-line);border-radius:6px;padding:0 7px;margin-left:6px;vertical-align:2px}
+
+  blockquote.quote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--ls);
+       background:var(--ls-soft);border-radius:0 8px 8px 0;font-family:Georgia,serif;font-style:italic}
+
+  .scene{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;background:#fffdf9}
+  .scene h4{margin-top:.2em}
+  .ref{font-weight:700;color:var(--accent);font-size:.9rem}
+
+  /* scripture text */
+  .passage{font-family:Georgia,"Times New Roman",serif;font-size:1.08rem;line-height:1.8}
+  .passage h4{font-family:inherit;color:var(--accent);font-size:1rem;letter-spacing:.02em;margin:1.4em 0 .3em;
+              padding-bottom:.2em;border-bottom:1px dashed var(--line)}
+  .passage h4:first-child{margin-top:.3em}
+  .passage p{margin:.35em 0}
+  .passage sup{font-family:"Segoe UI",system-ui,sans-serif;font-size:.68em;font-weight:700;color:var(--accent);margin-right:3px}
+
+  /* reflections */
+  .refl{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0;background:#fffdf9}
+  .refl h3{margin:.1em 0 .2em}
+  .ponder{margin-top:.7em;padding:.55em .9em;background:var(--accent-soft);border-radius:8px;font-size:.96rem}
+  .ponder b{color:var(--accent)}
+
+  /* questions, auto-numbered so deleting one keeps 1-2-3 order */
+  .questions{counter-reset:q}
+  .q{counter-increment:q;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;background:#fffdf9}
+  .qhead{display:flex;gap:12px;align-items:flex-start}
+  .qnum{flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;
+        font-weight:700;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif}
+  .qnum::before{content:counter(q)}
+  .q.simple .qnum{background:var(--bk)}
+  .qlevel{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .qtitle{font-weight:700;margin:0 0 .25em}
+  .qtext{margin:0;font-size:1.02rem}
+  details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+  summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--bk)}
+  details.ldr summary{color:var(--gold)}
+  details.ldr{background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:8px;padding:8px 12px}
+  details ul{font-size:.94rem}
+  .grouphead{font-family:Georgia,serif;font-size:1.1rem;margin:1.4em 0 .2em;color:#231d19}
+
+  .btn{font:inherit;font-size:.85rem;padding:5px 12px;border-radius:8px;border:1px solid var(--line);
+       background:#fff;cursor:pointer;margin-right:6px}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .closing{background:var(--accent-soft);border:1px solid #ecd3cd;border-radius:12px;padding:14px 18px;margin-top:18px}
+  footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:30px}
+
+  @media (max-width:600px){ section{padding:18px 15px} h1{font-size:1.7rem} .passage{font-size:1.04rem} }
+  @media print{
+    body{background:#fff;font-size:12pt}
+    nav.toc,.btn{display:none}
+    section{box-shadow:none;border-color:#ccc}
+    .q,.scene,.refl{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Friday Small Group · Gospel of Luke</div>
+  <h1>Luke 20:20–47</h1>
+  <p class="sub">The Man-Savior examined, and the “question of questions”</p>
+    <nav class="toc">
+    <a href="#recap">1 · Previous weeks</a>
+    <a href="#reading">2 · Reading: vv. 20–47</a>
+    <a href="#reflections">3 · Reflections</a>
+    <a href="#questions">4 · Questions</a>
+  </nav>
+  <p class="legend">
+    <span class="tag ls">Life-Study</span> = from Life-Study of Luke (Msgs. 45–46) &nbsp;·&nbsp;
+    <span class="tag bk">Background</span> = historical notes &amp; cross-references
+  </p>
+</header>
+
+<!-- ================= 1. RECAP ================= -->
+<section id="recap">
+  <h2>Previous weeks: Luke 20:1–19</h2>
+  <!-- <p class="howto">Read this silently.</p> -->
+
+  <p><strong>Where we are:</strong> It is the Lord’s final week before the cross. He has entered Jerusalem in triumph, wept over the city, and cleansed the temple (ch. 19). Now He teaches in the temple every day. The leaders want to destroy Him, but the people hang on His every word (19:47–48).</p>
+
+  <div class="scene">
+    <h4><span class="ref">vv. 1–8</span> &nbsp;“By what authority?”</h4>
+    <p>The chief priests, scribes, and elders demand to know who gave Him authority. He answers with a question: <em>“The baptism of John, was it from heaven or from men?”</em> They work out what each answer would cost them and never ask what is <em>true</em>. In the end they say, “We do not know.” So He doesn’t tell them either.</p>
+  </div>
+
+  <div class="scene">
+    <h4><span class="ref">vv. 9–19</span> &nbsp;The parable of the vineyard</h4>
+    <p>The owner (God) leases his vineyard (Israel) to vinedressers (the leaders). He sends slave after slave (the prophets), and they are beaten and sent away. Finally he says, <em>“What shall I do? I will send my son, the beloved.”</em> They kill the son to take the inheritance. But <em>“the stone which the builders rejected, this has become the head of the corner”</em> (Ps. 118:22).</p>
+  </div>
+
+  <p><strong>Leading into this week:</strong> The leaders knew the parable was about them, but they feared the people (v. 19). Since they can’t arrest Him openly, they now try to trap Him with words.</p>
+
+  </section>
+
+<!-- ================= 2. READING ================= -->
+<section id="reading">
+  <h2>Reading: Luke 20:20–47</h2>
+  <!-- <p class="howto">Let’s read this together.</p> -->
+
+  
+  <div class="passage">
+    <h4>vv. 20–26 · A Question About Taxes</h4>
+    <p><sup>20</sup>And they watched Him closely and sent spies who feigned themselves to be righteous, in order that they might lay hold on some word of His, so as to deliver Him up to the rule and authority of the governor.</p>
+    <p><sup>21</sup>And they questioned Him, saying, Teacher, we know that You speak and teach correctly, and do not accept man’s person, but teach the way of God in truth.</p>
+    <p><sup>22</sup>Is it lawful for us to pay taxes to Caesar, or not?</p>
+    <p><sup>23</sup>But He perceived their craftiness and said to them,</p>
+    <p><sup>24</sup>Show Me a denarius. Whose image and inscription does it have? And they said, Caesar’s.</p>
+    <p><sup>25</sup>And He said to them, Therefore render the things that are Caesar’s to Caesar, and the things that are God’s to God.</p>
+    <p><sup>26</sup>And they were not able to lay hold of a saying of His in the presence of the people; and marveling at His answer, they kept silent.</p>
+
+    <h4>vv. 27–40 · A Question About the Resurrection</h4>
+    <p><sup>27</sup>And some of the Sadducees, who say there is no resurrection, came to Him and questioned Him,</p>
+    <p><sup>28</sup>Saying, Teacher, Moses wrote for us, If anyone’s brother has a wife and dies, and this one is childless, his brother should take the wife and raise up seed to his brother.</p>
+    <p><sup>29</sup>There were then seven brothers. And the first took a wife and died childless;</p>
+    <p><sup>30</sup>And the second;</p>
+    <p><sup>31</sup>And the third took her; and similarly the seven also did not leave children and died.</p>
+    <p><sup>32</sup>Finally the woman also died.</p>
+    <p><sup>33</sup>In the resurrection, therefore, which one’s wife does the woman become? For the seven had her as wife.</p>
+    <p><sup>34</sup>And Jesus said to them, The sons of this age marry and are given in marriage,</p>
+    <p><sup>35</sup>But those who are counted worthy to obtain that age and the resurrection from the dead neither marry nor are given in marriage;</p>
+    <p><sup>36</sup>For neither can they die anymore, for they are equal to angels, and they are sons of God, being sons of the resurrection.</p>
+    <p><sup>37</sup>But that the dead are raised, even Moses disclosed in the section concerning the thornbush, when he calls the Lord the God of Abraham and the God of Isaac and the God of Jacob.</p>
+    <p><sup>38</sup>Now He is not the God of the dead, but of the living, for to Him all men are living.</p>
+    <p><sup>39</sup>And some of the scribes answered and said, Teacher, You have spoken well.</p>
+    <p><sup>40</sup>For they no longer dared to question Him about anything.</p>
+
+    <h4>vv. 41–44 · The Lord’s Question About Christ</h4>
+    <p><sup>41</sup>And He said to them, How is it that they say that the Christ is David’s son?</p>
+    <p><sup>42</sup>For David himself says in the book of Psalms, “The Lord said to my Lord, Sit at My right hand,</p>
+    <p><sup>43</sup>Until I set Your enemies as a footstool for Your feet.”</p>
+    <p><sup>44</sup>David therefore calls Him Lord, and how is He his son?</p>
+
+    <h4>vv. 45–47 · A Warning About the Scribes</h4>
+    <p><sup>45</sup>And as all the people were listening, He said to His disciples,</p>
+    <p><sup>46</sup>Beware of the scribes, who like to walk around in long robes, and love greetings in the marketplaces and chief seats in the synagogues and places of honor at the dinners,</p>
+    <p><sup>47</sup>Who devour widows’ houses, and for a pretense make long prayers. These shall receive greater judgment.</p>
+  </div>
+</section>
+
+<!-- ================= 3. REFLECTIONS ================= -->
+<section id="reflections">
+  <h2>Reflections</h2>
+  <!-- <p class="howto">Read these together or silently. Each one ends with something to ponder.</p> -->
+
+  
+  <!-- Reflection 1 -->
+  <div class="refl">
+    <div class="ref">vv. 20–26</div>
+    <h3>Whose image is on it?</h3>
+    <p>The coin carried Caesar’s face, so it could go back to Caesar. But Genesis 1:26–27 says <em>we</em> were made in God’s image. Caesar can have the coin, but he can’t have the person.</p>
+    <p>The Lord isn’t telling us to ignore our earthly obligations. Taxes, work, and bills are real, and meeting them honestly is part of a proper Christian life. He is telling us they aren’t the whole story. Everything that bears God’s image belongs to God.</p>
+    <p><span class="tag ls">Life-Study</span> Rendering to God includes the concrete things God asked of His people, such as the half shekel (Exo. 30:11–16) and the tithes.</p>
+    <div class="ponder"><b>Ponder:</b> Where does “Caesar” (my job, my schedule, my worries) get more of me than he should?</div>
+      </div>
+
+  <!-- Reflection 2 -->
+  <div class="refl">
+    <div class="ref">vv. 27–40</div>
+    <h3>“To Him all men are living”</h3>
+    <p>The Sadducees found the resurrection ridiculous because they pictured the next age as a copy of this one. The Lord tells them resurrection is a whole different order of life. He calls those who share in it “sons of the resurrection.”</p>
+    <p>Then He goes back to the burning bush. Centuries after Abraham, Isaac, and Jacob had died, God still introduced Himself as <em>their</em> God. He ties His own name to people, even to Jacob the schemer. “God is not ashamed to be called their God” (Heb. 11:16).</p>
+    <p><span class="tag ls">Life-Study</span> “The divine title (the God of Abraham, the God of Isaac, and the God of Jacob) implies the truth of resurrection.”</p>
+    <div class="ponder"><b>Ponder:</b> If God introduced Himself as “the God of ___,” what would it mean to me to have my name in that blank?</div>
+      </div>
+
+  <!-- Reflection 3 -->
+  <div class="refl">
+    <div class="ref">vv. 41–44</div>
+    <h3>The question of questions</h3>
+    <p>After being questioned about religion, politics, and belief, the Lord asks one question of His own. Everyone agreed the Christ would be David’s son. But in Psalm 110 David calls Him <em>“my Lord.”</em> How can He be both?</p>
+    <p><span class="tag ls">Life-Study</span> “As God in His divinity, Christ is the Lord of David. As man in His humanity, He is the Son of David.” The One they were questioning was the God-man.</p>
+    <p>Notice too that in v. 2 they asked, <em>“By what authority?”</em> Psalm 110:1 is the answer: He is the One seated at God’s right hand.</p>
+    <blockquote class="quote">“They knew religion, politics, and belief, but they paid no attention to Christ.” <span class="tag ls">Life-Study</span></blockquote>
+    <div class="ponder"><b>Ponder:</b> Is Christ the center of my questions, or just one more topic among them?</div>
+      </div>
+
+  <!-- Reflection 4
+  <div class="refl">
+    <div class="ref">vv. 45–47 &amp; 21:1–4</div>
+    <h3>Seen by people, or seen by the Lord?</h3>
+    <p>Long robes, greetings in the marketplace, the best seats, long prayers. The Lord isn’t against robes or prayer. He is warning against <em>loving to be seen</em>. Underneath the show He names something darker: they “devour widows’ houses.”</p>
+    <p>Luke then places a scene right next to this one (21:1–4): a poor widow quietly puts two small coins into the treasury, all she has to live on. Nobody else noticed her, but the Lord did.</p>
+    <p><span class="tag ls">Life-Study</span> “The morality of the scribes was very low, but the morality of the poor widow was very high.”</p>
+    <div class="ponder"><b>Ponder:</b> What is my version of the “long robe”? And what would I do differently if only the Lord were watching?</div>
+      </div> -->
+</section>
+
+<!-- ================= 4. QUESTIONS ================= -->
+<section id="questions">
+  <h2>Discussion Questions</h2>
+  <p>
+    <button class="btn" onclick="toggleAll(true)">Expand all notes</button>
+    <button class="btn" onclick="toggleAll(false)">Collapse all</button>
+  </p>
+
+  
+  <div class="questions">
+
+    <!-- ===== HEADING · SIMPLER · START (delete only if you remove S1, S2 and S3) ===== -->
+    <!-- <p class="grouphead">Simpler questions</p> -->
+    <!-- ===== HEADING · SIMPLER · END ===== -->
+
+    <!-- ===== QUESTION S1 · START (to remove this question, delete from here...) ===== -->
+    <div class="q simple">
+      <div class="qhead">
+        <div class="qnum"></div>
+        <div>
+          <div class="qlevel">Simpler</div>
+          <p class="qtitle">Trap questions</p>
+          <p class="qtext">Have you ever been asked a “trap” question, at work, at school, or by family or friends about your faith? Looking at how the Lord handled the traps in this chapter, what did He do, and what did He <em>not</em> do?</p>
+        </div>
+      </div>
+      <details>
+        <summary>Helpful context</summary>
+        <ul>
+          <li>Both questions in tonight’s reading were either/or traps: “Pay taxes or not?” (v. 22) and “Whose wife will she be?” (v. 33).</li>
+          <li>Both times the Lord stepped outside the trap and pointed people back to God.</li>
+        </ul>
+      </details>
+          </div>
+    <!-- ===== QUESTION S1 · END (...down to here) ===== -->
+
+    <!-- ===== QUESTION S2 · START (to remove this question, delete from here...) ===== 
+    <div class="q simple">
+      <div class="qhead">
+        <div class="qnum"></div>
+        <div>
+          <div class="qlevel">Simpler</div>
+          <p class="qtitle">The God of the living</p>
+          <p class="qtext">Verse 38 says God “is not the God of the dead, but of the living, for to Him all men are living.” How does this verse encourage you, perhaps when you think about believers you’ve lost or about your own future?</p>
+        </div>
+      </div>
+      <details>
+        <summary>Helpful context</summary>
+        <ul>
+          <li>God spoke Exodus 3:6 to Moses centuries after Abraham, Isaac, and Jacob had died, yet He still called Himself “the God of” each of them.</li>
+          <li>“God is not ashamed to be called their God” (Heb. 11:16).</li>
+        </ul>
+      </details>
+          </div>
+    <!-- ===== QUESTION S2 · END (...down to here) ===== -->
+
+    <!-- ===== QUESTION S3 · START (to remove this question, delete from here...) ===== 
+    <div class="q simple">
+      <div class="qhead">
+        <div class="qnum"></div>
+        <div>
+          <div class="qlevel">Simpler</div>
+          <p class="qtitle">Loving to be noticed</p>
+          <p class="qtext">The Lord warned about people who loved long robes, special greetings, and the best seats (v. 46). What are some modern ways we like to be noticed or praised, even in church life? Why do you think the Lord took this so seriously?</p>
+        </div>
+      </div>
+      <details>
+        <summary>Helpful context</summary>
+        <ul>
+          <li>Verse 47 shows where it can lead: harming the vulnerable (“devour widows’ houses”) while looking spiritual.</li>
+          <li>Right after this, Luke tells of the poor widow whom nobody noticed except the Lord (21:1–4).</li>
+        </ul>
+      </details>
+          </div>
+    <!-- ===== QUESTION S3 · END (...down to here) ===== -->
+
+    <!-- ===== HEADING · DEEPER · START (delete only if you remove D1, D2 and D3) ===== -->
+    <!-- <p class="grouphead">Deeper questions</p> -->
+    <!-- ===== HEADING · DEEPER · END ===== -->
+
+    <!-- ===== QUESTION D1 · START (to remove this question, delete from here...) ===== -->
+    <div class="q">
+      <div class="qhead">
+        <div class="qnum"></div>
+        <div>
+          <div class="qlevel">Deeper</div>
+          <p class="qtitle">Image &amp; ownership (vv. 24–25)</p>
+          <p class="qtext">The coin belonged to Caesar because it carried Caesar’s image, and Genesis 1:26–27 says <em>we</em> carry God’s image. If “the things that are God’s” includes our whole selves and not just a portion of our money, what does it look like to give ourselves to God while still honestly giving Caesar his due (job, taxes, civic duties)? Where do the two claims tend to blur in our lives?</p>
+        </div>
+      </div>
+      <details>
+        <summary>Helpful context</summary>
+        <ul>
+          <li>The Lord affirms both claims. Compare Romans 13:1–7: “render to all what is due.”</li>
+          <li><span class="tag ls">Life-Study</span> Rendering to God includes the half shekel (Exo. 30:11–16) and the tithes, a concrete starting point.</li>
+        </ul>
+      </details>
+          </div>
+    <!-- ===== QUESTION D1 · END (...down to here) ===== -->
+
+    <!-- ===== QUESTION D2 · START (to remove this question, delete from here...) =====
+    <div class="q">
+      <div class="qhead">
+        <div class="qnum"></div>
+        <div>
+          <div class="qlevel">Deeper</div>
+          <p class="qtitle">Sons of the resurrection (vv. 34–38)</p>
+          <p class="qtext">The Sadducees could only picture the next age as a copy of this one. The Lord contrasts “sons of this age” with “sons of the resurrection.” If we really believed God is “the God of the living” and that resurrection is our future, how would that change the way we handle the things of “this age” now: career, relationships, possessions, loss, even the fear of death?</p>
+        </div>
+      </div>
+      <details>
+        <summary>Helpful context</summary>
+        <ul>
+          <li><span class="tag ls">Life-Study</span> The Lord’s death <em>terminates</em> the old creation, and His resurrection <em>germinates</em> a new one: “He died to bring His followers into termination, and He resurrected to bring them into a new life.”</li>
+          <li>Paul wanted to know “the power of His resurrection” (Phil. 3:10). Resurrection is a life to live by now, not only a future event.</li>
+        </ul>
+      </details>
+          </div>
+    <!-- ===== QUESTION D2 · END (...down to here) ===== -->
+
+    <!-- ===== QUESTION D3 · START (to remove this question, delete from here...) ===== -->
+    <div class="q">
+      <div class="qhead">
+        <div class="qnum"></div>
+        <div>
+          <div class="qlevel">Deeper</div>
+          <p class="qtitle">The question of questions (vv. 41–44)</p>
+          <p class="qtext">After all the questions about religion, politics, and belief, the Lord asked the one that mattered most: <em>who is the Christ?</em> What kinds of questions (doctrines, opinions, practices, even church matters) can take up our attention and crowd out Christ Himself? And what difference does it make to you that the One you follow is both <strong>David’s Son</strong> (truly human) and <strong>David’s Lord</strong> (truly God)?</p>
+        </div>
+      </div>
+      <details>
+        <summary>Helpful context</summary>
+        <ul>
+          <li><span class="tag ls">Life-Study</span> “They knew religion, politics, and belief, but they paid no attention to Christ.”</li>
+          <li>David’s Son: He lived a real human life and understands our weakness (Heb. 4:15). David’s Lord: He is seated at God’s right hand (Ps. 110:1).</li>
+        </ul>
+      </details>
+          </div>
+    <!-- ===== QUESTION D3 · END (...down to here) ===== -->
+
+  </div><!-- /questions -->
+
+  <!-- <div class="closing"> -->
+    <!-- <strong>To close:</strong> In this chapter, the people who tried hardest to look good were exposed. Right after it (21:1–4), the one person nobody noticed is the one the Lord points out. The Lord sees what others overlook. -->
+  <!-- </div> -->
+</section>
+
+<footer>
+  Scripture quotations from the Holy Bible Recovery Version. Quotations marked Life-Study are from <em>Life-Study of Luke</em> by Witness Lee, Messages 45–46.
+</footer>
+
+</div>
+<script>
+  function toggleAll(open){ document.querySelectorAll('details').forEach(function(d){ d.open = open; }); }
+  window.addEventListener('beforeprint', function(){ toggleAll(true); });
+</script>
+</body>
+</html>
