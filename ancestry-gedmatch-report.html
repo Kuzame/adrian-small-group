@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unassigned DNA Investigation Report</title>
+<style>
+  :root {
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --ink: #17202a;
+    --muted: #52606d;
+    --line: #e2e8f0;
+    --teal: #0f6b75;
+    --teal-light: #e6f4f5;
+    --navy: #123249;
+    --blue-region: #2b7a9b;
+    --indigo-region: #5b5ea6;
+    --amber: #d97706;
+    --amber-bg: #fff8eb;
+    --coral: #c84b31;
+    --coral-bg: #fdf1ee;
+    --green: #1e7f5c;
+    --green-bg: #ebf7f2;
+    --radius: 16px;
+    --shadow: 0 8px 24px rgba(15, 35, 52, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 18px 64px;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0d2b3e 0%, #115866 65%, #19747e 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 36px 32px 30px;
+    box-shadow: 0 14px 36px rgba(13, 43, 62, 0.22);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
+    pointer-events: none;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #e6f9fa;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .hero p.subtitle {
+    margin: 0;
+    max-width: 660px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 15.5px;
+  }
+  .print-btn {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.34);
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    white-space: nowrap;
+  }
+  .print-btn:hover { background: rgba(255,255,255,0.24); }
+
+  /* KPI Row */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 26px;
+  }
+  .kpi {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    padding: 16px 18px;
+    backdrop-filter: blur(4px);
+  }
+  .kpi .num {
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .kpi .lbl {
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-top: 4px;
+    color: #f0fbfc;
+  }
+  .kpi .sub {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.76);
+    margin-top: 2px;
+  }
+
+  /* Quick nav pills */
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 0;
+  }
+  .toc a {
+    text-decoration: none;
+    color: var(--navy);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .toc a:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: var(--teal-light);
+  }
+
+  /* Cards & Sections */
+  section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 26px 24px;
+    margin-top: 18px;
+    box-shadow: var(--shadow);
+  }
+  .sec-kicker {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--teal);
+    margin-bottom: 4px;
+  }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 22px;
+    letter-spacing: -0.015em;
+    color: var(--navy);
+  }
+  h3 {
+    margin: 18px 0 8px;
+    font-size: 16px;
+    color: var(--navy);
+  }
+  p { margin: 0 0 12px; }
+  p:last-child { margin-bottom: 0; }
+  .muted { color: var(--muted); font-size: 14px; }
+
+  /* TL;DR Highlight */
+  .tldr {
+    background: linear-gradient(90deg, #eef9f9 0%, #f8fcfc 100%);
+    border-left: 5px solid var(--teal);
+  }
+  .takeaways {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .tk {
+    background: #fff;
+    border: 1px solid #d5e8ea;
+    border-radius: 12px;
+    padding: 14px 15px;
+  }
+  .tk .icon { font-size: 20px; margin-bottom: 4px; display: block; }
+  .tk strong { display: block; font-size: 14.5px; color: var(--navy); margin-bottom: 4px; }
+  .tk span { font-size: 13.5px; color: var(--muted); line-height: 1.45; display: block; }
+
+  /* Overall Stacked Bar */
+  .ancestry-bar-wrap { margin: 16px 0 8px; }
+  .ancestry-bar {
+    height: 28px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    background: #e2e8f0;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .seg-taiwan { width: 96.29%; background: var(--blue-region); }
+  .seg-pearl  { width: 3.09%; background: var(--indigo-region); }
+  .seg-unass  { width: 0.62%; background: var(--amber); min-width: 6px; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    margin-top: 10px;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch {
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* 22-Chromosome Interactive Map */
+  .chr-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .chr-hint {
+    font-size: 13px;
+    color: var(--teal);
+    background: var(--teal-light);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .chr-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 22px;
+  }
+  .chr-row {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 8px;
+    border-radius: 10px;
+    transition: background 0.15s ease;
+  }
+  .chr-row.has-unassigned {
+    background: #fffaf0;
+    border: 1px solid #f7dfaf;
+  }
+  .chr-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .chr-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .chr-track {
+    position: relative;
+    height: 11px;
+    background: #edf2f7;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .chr-seg {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    cursor: pointer;
+    transition: filter 0.12s ease;
+  }
+  .chr-seg:hover { filter: brightness(1.18); }
+  .chr-seg.r03505 { background: var(--blue-region); }
+  .chr-seg.r03605 { background: var(--indigo-region); }
+  .chr-seg.rUnass { background: var(--amber); box-shadow: inset 0 0 0 1px #92400e; }
+  .chr-track-tag {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-bottom: -2px;
+  }
+  .tooltip-box {
+    margin-top: 14px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+  }
+  .tooltip-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    background: var(--blue-region);
+  }
+
+  /* 3 Hotspot Cards */
+  .hotspot-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-top: 14px;
+    background: var(--surface-soft);
+  }
+  .hotspot-card.alert { border-left: 5px solid var(--coral); background: #fffdfb; }
+  .hotspot-card.normal { border-left: 5px solid var(--green); background: #fbfefd; }
+  .hotspot-card.mixed { border-left: 5px solid var(--amber); background: #fffdf8; }
+  .hotspot-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .hotspot-title { font-size: 17px; font-weight: 800; color: var(--navy); }
+  .pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .pill.green { background: var(--green-bg); color: var(--green); }
+  .pill.coral { background: var(--coral-bg); color: var(--coral); }
+  .pill.amber { background: var(--amber-bg); color: #b45309; }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .meta-row strong { color: var(--ink); }
+
+  .compare-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 6px;
+    margin: 10px 0 12px;
+  }
+  .mini-note {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: -6px;
+    margin-bottom: 10px;
+  }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .tool-box {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .tool-box .t-name {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  /* Two-column charts */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 12px;
+  }
+  .chart-panel {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .chart-panel h3 { margin-top: 0; }
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .stat-list { flex: 1; min-width: 170px; list-style: none; padding: 0; margin: 0; font-size: 13.5px; }
+  .stat-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px dashed #e2e8f0;
+  }
+  .stat-list li:last-child { border-bottom: none; }
+  .stat-name { display: inline-flex; align-items: center; gap: 7px; }
+  .stat-val { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* Oracle Bars */
+  .oracle-list { margin-top: 12px; }
+  .oracle-row {
+    display: grid;
+    grid-template-columns: 170px 1fr 56px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 9px;
+    font-size: 13.5px;
+  }
+  .oracle-bar-bg {
+    height: 16px;
+    background: #edf2f7;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .oracle-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--teal);
+  }
+  .oracle-bar-fill.far { background: #94a3b8; }
+  .oracle-dist {
+    text-align: right;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--navy);
+  }
+
+  /* Myth-busting Comparison */
+  .vs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .vs-card {
+    border-radius: 14px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+  }
+  .vs-card.expected { background: #f8fafc; }
+  .vs-card.actual { background: #fff8f3; border-color: #f3d2be; }
+  .vs-card h3 { margin: 0 0 8px; font-size: 15px; }
+  .demo-bar {
+    height: 22px;
+    border-radius: 7px;
+    overflow: hidden;
+    display: flex;
+    margin: 10px 0 8px;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+
+  /* Checklist */
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+  }
+  .checklist li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-soft);
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* Glossary */
+  details {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    background: var(--surface-soft);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 14.5px;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+ "; color: var(--teal); font-weight: 800; }
+  details[open] summary::before { content: "− "; }
+  details p { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+
+  /* Note box */
+  .callout {
+    background: var(--teal-light);
+    border-left: 4px solid var(--teal);
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 13.5px;
+    margin-top: 12px;
+    color: #133b41;
+  }
+  .callout.amber {
+    background: var(--amber-bg);
+    border-left-color: var(--amber);
+    color: #5a3405;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 780px) {
+    .kpi-grid, .chr-grid, .tool-grid, .two-col, .vs-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero { padding: 26px 20px 22px; }
+    section { padding: 20px 16px; }
+    .oracle-row { grid-template-columns: 130px 1fr 48px; gap: 8px; font-size: 12.5px; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .wrap { max-width: 100%; padding: 0; }
+    .print-btn, .toc, .chr-hint { display: none !important; }
+    .hero { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    section { box-shadow: none; break-inside: avoid; page-break-inside: avoid; border: 1px solid #cbd5e1; }
+    .hotspot-card { break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <span class="badge">Privacy-Safe Summary &bull; Personal IDs Removed</span>
+        <h1>What Is That 0.62% “Unassigned” DNA?</h1>
+        <p class="subtitle">
+          A plain-English visual report combining <strong>AncestryDNA (2026)</strong> chromosome painting with
+          <strong>GEDmatch</strong> cross-checks (Dodecad K12b, Dodecad K7b, and HarappaWorld).
+        </p>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="num">96.29%</div>
+        <div class="lbl">Taiwan &amp; Southeastern China</div>
+        <div class="sub">Ancestry code 03505</div>
+      </div>
+      <div class="kpi">
+        <div class="num">3.09%</div>
+        <div class="lbl">Pearl River &amp; Lingnan Coast</div>
+        <div class="sub">Ancestry code 03605</div>
+      </div>
+      <div class="kpi">
+        <div class="num" style="color:#ffd180;">0.62%</div>
+        <div class="lbl">Unassigned (15 / 2,002 windows)</div>
+        <div class="sub">100% located on parent2</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <a href="#tldr">Short Answer</a>
+    <a href="#chromosomes">22-Chromosome Map</a>
+    <a href="#hotspots">3 Unassigned Spots</a>
+    <a href="#gedmatch">GEDmatch &amp; Oracle</a>
+    <a href="#meaning">What It Means</a>
+    <a href="#sister">For Sister to Check</a>
+    <a href="#glossary">Quick Glossary</a>
+  </nav>
+
+  <!-- TL;DR -->
+  <section id="tldr" class="tldr">
+    <div class="sec-kicker">Start Here</div>
+    <h2>The Short Answer (No Genetics Degree Needed)</h2>
+    <p>
+      After checking AncestryDNA’s raw chromosome-painting JSON and comparing those exact spots on two GEDmatch
+      calculators (<strong>Dodecad K12b</strong> and <strong>HarappaWorld</strong>), there is
+      <strong>no hidden “mystery continent”</strong> waiting to be unlocked inside that 0.62%.
+    </p>
+    <div class="takeaways">
+      <div class="tk">
+        <span class="icon">&#x2705;</span>
+        <strong>99.38% Is Crystal Clear</strong>
+        <span>Solid Southern Chinese / Taiwanese ancestry. GEDmatch Oracle matches <em>Han (HGDP)</em> at a very close distance of <strong>1.93</strong>.</span>
+      </div>
+      <div class="tk">
+        <span class="icon">&#x1F9E9;</span>
+        <strong>All 0.62% Is on One Side</strong>
+        <span>Every single unassigned window (all 15 of them) sits on <strong>parent2</strong> across just 3 chromosomes: <strong>Chr 6, Chr 7, and Chr 10</strong>.</span>
+      </div>
+      <div class="tk">
+        <span class="icon">&#x1F50D;</span>
+        <strong>Most of It Is a Border Zone</strong>
+        <span><strong>73%</strong> of the unassigned windows sit on <strong>Chr 10</strong>, right between <em>Taiwan &amp; SE China</em> and <em>Pearl River &amp; Lingnan Coast</em>.</span>
+      </div>
+      <div class="tk">
+        <span class="icon">&#x1F308;</span>
+        <strong>Two Tiny Spots Confuse Every Tool</strong>
+        <span><strong>Chr 7 (~151–155 Mb)</strong> and <strong>Chr 10 (~98–101 Mb)</strong> trigger a “rainbow splatter” of unrelated continents on GEDmatch—a classic sign of unusual/noisy DNA segments, not 6 different ancestors.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANCESTRY 22 CHROMOSOME MAP -->
+  <section id="chromosomes">
+    <div class="sec-kicker">AncestryDNA 2026 &bull; Raw DNPlay Data</div>
+    <h2>Full 22-Chromosome Parental Map</h2>
+    <p class="muted">
+      Ancestry splits chromosomes into <strong>1,001 windows per parent</strong> (2,002 total). Only
+      <code>parent2</code> has Unassigned blocks. Because this test was newly processed in December 2026, older
+      2024/2025 versions do not exist for this kit (returning <code>403 FORBIDDEN_ERROR</code>), and all
+      <code>logPosterior</code> confidence fields were exported as <code>0.0</code>.
+    </p>
+
+    <div class="ancestry-bar-wrap">
+      <div class="ancestry-bar" title="Overall AncestryDNA 2026 proportions">
+        <div class="seg-taiwan"></div>
+        <div class="seg-pearl"></div>
+        <div class="seg-unass"></div>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:var(--blue-region)"></span>Taiwan &amp; SE China (<code>03505</code>) &mdash; <strong>96.29%</strong></span>
+        <span class="legend-item"><span class="swatch" style="background:var(--indigo-region)"></span>Pearl River &amp; Lingnan Coast (<code>03605</code>) &mdash; <strong>3.09%</strong></span>
+        <span class="legend-item"><span class="swatch" style="background:var(--amber)"></span>Unassigned &mdash; <strong>0.62%</strong></span>
+        <span class="legend-item"><span class="swatch" style="background:#edf2f7;border:1px solid #cbd5e1"></span>Empty acrocentric arm (no DNA painted)</span>
+      </div>
+    </div>
+
+    <div class="chr-controls" style="margin-top:18px;">
+      <div class="muted">Top bar = <strong>parent1</strong> (0 unassigned) &nbsp;|&nbsp; Bottom bar = <strong>parent2</strong> (all 3 unassigned spots)</div>
+      <div class="chr-hint">Hover or tap any colored bar for details</div>
+    </div>
+
+    <div id="chrGrid" class="chr-grid"></div>
+
+    <div id="chrTooltip" class="tooltip-box">
+      <span class="tooltip-dot" id="ttDot"></span>
+      <span id="ttText">Select or hover any chromosome segment above to inspect its exact window range and fractional position.</span>
+    </div>
+
+    <div class="callout amber">
+      <strong>Note on <code>parent1</code> vs. <code>parent2</code>:</strong> Ancestry assigns the numbers “1” and “2” independently for each test. Your sister’s <code>parent1</code> could be the exact same parent as this test’s <code>parent2</code>!
+    </div>
+  </section>
+
+  <!-- 3 UNASSIGNED SPOTS -->
+  <section id="hotspots">
+    <div class="sec-kicker">Cross-Tool Comparison</div>
+    <h2>Deep Dive Into the 3 Unassigned Spots (All on <code>parent2</code>)</h2>
+    <p class="muted">
+      Approximate megabase (Mb) ranges convert Ancestry’s fractional <code>winPercs</code> positions using GRCh37
+      chromosome lengths so they line up directly with GEDmatch’s <code>M</code> axis ticks.
+    </p>
+
+    <!-- CHR 6 -->
+    <article class="hotspot-card normal">
+      <div class="hotspot-head">
+        <div class="hotspot-title">1. Chromosome 6 &mdash; ~93 to 100 Mb</div>
+        <span class="pill green">Looks Normal Everywhere Else</span>
+      </div>
+      <div class="meta-row">
+        <span><strong>Windows:</strong> 385–386 (2 windows)</span>
+        <span><strong>Span:</strong> 54.4% – 58.6% (~7 Mb)</span>
+        <span><strong>Flanked by:</strong> <code>03505</code> on both sides</span>
+      </div>
+
+      <svg class="compare-svg" viewBox="0 0 760 112" aria-label="Schematic comparison for Chromosome 6">
+        <text x="12" y="25" font-size="11.5" font-weight="700" fill="#123249">Ancestry (p2)</text>
+        <text x="12" y="57" font-size="11.5" font-weight="700" fill="#123249">Dodecad K12b</text>
+        <text x="12" y="89" font-size="11.5" font-weight="700" fill="#123249">HarappaWorld</text>
+
+        <!-- Track covers 88M to 112M (span = 24M, x = 115 to 735 -> width 620, 25.833 px/M) -->
+        <!-- Ancestry -->
+        <rect x="115" y="12" width="620" height="18" rx="4" fill="#2b7a9b"/>
+        <rect x="247" y="12" width="181" height="18" fill="#d97706"/>
+        <text x="337" y="24.5" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">Unassigned (93.1–100.2M)</text>
+
+        <!-- Dodecad -->
+        <rect x="115" y="44" width="620" height="18" rx="4" fill="#6366f1" fill-opacity="0.82"/>
+        <rect x="115" y="44" width="620" height="7" rx="2" fill="#facc15" fill-opacity="0.9"/>
+        <rect x="177" y="44" width="9" height="9" fill="#16a34a"/>
+        <text x="460" y="56.5" font-size="10.5" font-weight="600" fill="#fff" text-anchor="middle">Normal East / Southeast Asian</text>
+
+        <!-- HarappaWorld -->
+        <rect x="115" y="76" width="620" height="18" rx="4" fill="#22c55e" fill-opacity="0.88"/>
+        <rect x="115" y="76" width="620" height="6" rx="2" fill="#a3a837" fill-opacity="0.92"/>
+        <rect x="177" y="76" width="10" height="8" fill="#ef4444"/>
+        <text x="460" y="88.5" font-size="10.5" font-weight="600" fill="#0f2f1e" text-anchor="middle">Normal NE-Asian / SE-Asian (tiny bottom noise &lt;3%)</text>
+
+        <!-- Axis -->
+        <line x1="115" y1="100" x2="735" y2="100" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="167" y="110" font-size="10" fill="#64748b" text-anchor="middle">90M</text>
+        <text x="425" y="110" font-size="10" fill="#64748b" text-anchor="middle">100M</text>
+        <text x="683" y="110" font-size="10" fill="#64748b" text-anchor="middle">110M</text>
+        <text x="180" y="41" font-size="8.5" fill="#64748b" text-anchor="middle">~90.5M blip</text>
+      </svg>
+      <div class="mini-note">Schematic summary map (not raw screenshot): GEDmatch combines both parents onto one bar.</div>
+
+      <div class="tool-grid">
+        <div class="tool-box">
+          <div class="t-name">AncestryDNA 2026</div>
+          Tiny 2-window gap surrounded cleanly by <em>Taiwan &amp; SE China</em>.
+        </div>
+        <div class="tool-box">
+          <div class="t-name">Dodecad K12b</div>
+          Pure <em>East_Asian</em> + <em>Southeast_Asian</em> inside 93–100M. Only a tiny green blip back around ~90.5M.
+        </div>
+        <div class="tool-box">
+          <div class="t-name">HarappaWorld</div>
+          Solid <em>NE-Asian</em> + <em>SE-Asian</em> inside 93–100M. Same tiny dip around ~90.5M (just outside the gap) + faint bottom noise.
+        </div>
+      </div>
+    </article>
+
+    <!-- CHR 7 -->
+    <article class="hotspot-card alert">
+      <div class="hotspot-head">
+        <div class="hotspot-title">2. Chromosome 7 &mdash; ~149 to 154 Mb</div>
+        <span class="pill coral">Cross-Tool Hotspot at ~151–155 Mb</span>
+      </div>
+      <div class="meta-row">
+        <span><strong>Windows:</strong> 466–467 (2 windows)</span>
+        <span><strong>Span:</strong> 93.4% – 96.8% (~5.5 Mb)</span>
+        <span><strong>Flanked by:</strong> <code>03505</code> on both sides</span>
+      </div>
+
+      <svg class="compare-svg" viewBox="0 0 760 112" aria-label="Schematic comparison for Chromosome 7">
+        <text x="12" y="25" font-size="11.5" font-weight="700" fill="#123249">Ancestry (p2)</text>
+        <text x="12" y="57" font-size="11.5" font-weight="700" fill="#123249">Dodecad K12b</text>
+        <text x="12" y="89" font-size="11.5" font-weight="700" fill="#123249">HarappaWorld</text>
+
+        <!-- Track covers 138M to 159M (span = 21M, x=115 to 735 -> width 620, 29.52 px/M) -->
+        <!-- Ancestry -->
+        <rect x="115" y="12" width="620" height="18" rx="4" fill="#2b7a9b"/>
+        <rect x="428" y="12" width="162" height="18" fill="#d97706"/>
+        <text x="509" y="24.5" font-size="10.2" font-weight="700" fill="#fff" text-anchor="middle">Unassigned (148.6–154.1M)</text>
+
+        <!-- Dodecad -->
+        <rect x="115" y="44" width="620" height="18" rx="4" fill="#6366f1" fill-opacity="0.86"/>
+        <!-- minor 144.5M blip -->
+        <rect x="302" y="44" width="14" height="10" fill="#0d9488"/>
+        <!-- major 151-155.5M rainbow cluster -->
+        <rect x="499" y="44" width="22" height="16" fill="#2dd4bf"/>
+        <rect x="521" y="44" width="38" height="17" fill="#a16207"/>
+        <rect x="559" y="44" width="36" height="15" fill="#16a34a"/>
+        <rect x="595" y="44" width="32" height="12" fill="#84cc16"/>
+        <text x="562" y="56" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">Multi-color spike</text>
+
+        <!-- HarappaWorld -->
+        <rect x="115" y="76" width="620" height="18" rx="4" fill="#22c55e" fill-opacity="0.88"/>
+        <rect x="302" y="76" width="14" height="10" fill="#d97706"/>
+        <!-- major 151-156M rainbow cluster -->
+        <rect x="499" y="76" width="30" height="16" fill="#b45309"/>
+        <rect x="529" y="76" width="26" height="17" fill="#5eead4"/>
+        <rect x="555" y="76" width="44" height="17" fill="#e879f9"/>
+        <rect x="599" y="76" width="29" height="12" fill="#bef264"/>
+        <text x="562" y="88" font-size="9.5" font-weight="700" fill="#1f2937" text-anchor="middle">Same spot spike</text>
+
+        <!-- Axis -->
+        <line x1="115" y1="100" x2="735" y2="100" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="174" y="110" font-size="10" fill="#64748b" text-anchor="middle">140M</text>
+        <text x="469" y="110" font-size="10" fill="#64748b" text-anchor="middle">150M</text>
+        <text x="617" y="110" font-size="10" fill="#64748b" text-anchor="middle">155M</text>
+        <text x="720" y="110" font-size="10" fill="#64748b" text-anchor="middle">159M</text>
+        <text x="309" y="41" font-size="8.5" fill="#64748b" text-anchor="middle">~144M blip</text>
+      </svg>
+      <div class="mini-note">Schematic summary map aligning Ancestry’s Unassigned bar with both GEDmatch chromosome paintings.</div>
+
+      <div class="tool-grid">
+        <div class="tool-box">
+          <div class="t-name">AncestryDNA 2026</div>
+          Small 2-window gap right at the end of Chr 7 inside <em>Taiwan &amp; SE China</em>.
+        </div>
+        <div class="tool-box">
+          <div class="t-name">Dodecad K12b</div>
+          Sharp cluster at <strong>~151–155 Mb</strong>: <em>NW African, N European, SW Asian, S Asian, E African, Sub-Saharan</em>.
+        </div>
+        <div class="tool-box">
+          <div class="t-name">HarappaWorld</div>
+          <strong>Exact same spot (~151–156 Mb):</strong> big <em>Papuan + SW-Asian</em> bulge plus <em>Caucasian, NE-Euro, S-Indian, Siberian, American</em>.
+        </div>
+      </div>
+    </article>
+
+    <!-- CHR 10 -->
+    <article class="hotspot-card mixed">
+      <div class="hotspot-head">
+        <div class="hotspot-title">3. Chromosome 10 &mdash; ~82 to 112 Mb (73% of Unassigned)</div>
+        <span class="pill amber">Boundary Zone + Hotspot (~98–101 Mb)</span>
+      </div>
+      <div class="meta-row">
+        <span><strong>Windows:</strong> 613–623 (11 of 15 total)</span>
+        <span><strong>Span:</strong> 60.6% – 83.0% (~30 Mb)</span>
+        <span><strong>Flanked by:</strong> <code>03505</code> &rarr; Unassigned &rarr; <code>03605</code></span>
+      </div>
+
+      <svg class="compare-svg" viewBox="0 0 760 112" aria-label="Schematic comparison for Chromosome 10">
+        <text x="12" y="25" font-size="11.5" font-weight="700" fill="#123249">Ancestry (p2)</text>
+        <text x="12" y="57" font-size="11.5" font-weight="700" fill="#123249">Dodecad K12b</text>
+        <text x="12" y="89" font-size="11.5" font-weight="700" fill="#123249">HarappaWorld</text>
+
+        <!-- Track covers 78M to 114M (span = 36M, x=115 to 735 -> width 620, 17.22 px/M) -->
+        <!-- Ancestry -->
+        <rect x="115" y="12" width="72" height="18" rx="4" fill="#2b7a9b"/>
+        <rect x="187" y="12" width="522" height="18" fill="#d97706"/>
+        <rect x="709" y="12" width="26" height="18" rx="3" fill="#5b5ea6"/>
+        <text x="448" y="24.5" font-size="10.2" font-weight="700" fill="#fff" text-anchor="middle">Unassigned transition block (82.2–112.5M)</text>
+        <text x="151" y="24.5" font-size="9" font-weight="600" fill="#fff" text-anchor="middle">03505</text>
+
+        <!-- Dodecad -->
+        <rect x="115" y="44" width="620" height="18" rx="4" fill="#6366f1" fill-opacity="0.82"/>
+        <rect x="115" y="44" width="620" height="7" rx="2" fill="#facc15" fill-opacity="0.9"/>
+        <!-- 98.5-100M mint + 100-104M orange -->
+        <rect x="468" y="44" width="22" height="17" fill="#5eead4"/>
+        <rect x="490" y="44" width="68" height="14" fill="#f97316"/>
+        <text x="514" y="56" font-size="9" font-weight="700" fill="#1f2937" text-anchor="middle">98–104M</text>
+
+        <!-- HarappaWorld -->
+        <rect x="115" y="76" width="620" height="18" rx="4" fill="#22c55e" fill-opacity="0.88"/>
+        <rect x="570" y="76" width="165" height="7" rx="2" fill="#a3a837" fill-opacity="0.92"/>
+        <!-- 98.5-101M rainbow + 100-104M lime + 104-106M red -->
+        <rect x="468" y="76" width="18" height="17" fill="#fdba74"/>
+        <rect x="486" y="76" width="18" height="17" fill="#e879f9"/>
+        <rect x="504" y="76" width="20" height="16" fill="#2dd4bf"/>
+        <rect x="524" y="76" width="34" height="9" fill="#bef264"/>
+        <rect x="562" y="76" width="28" height="7" fill="#ef4444"/>
+        <text x="498" y="88" font-size="8.7" font-weight="700" fill="#1f2937" text-anchor="middle">~98–101M</text>
+
+        <!-- Axis -->
+        <line x1="115" y1="100" x2="735" y2="100" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="149" y="110" font-size="10" fill="#64748b" text-anchor="middle">80M</text>
+        <text x="322" y="110" font-size="10" fill="#64748b" text-anchor="middle">90M</text>
+        <text x="494" y="110" font-size="10" fill="#64748b" text-anchor="middle">100M</text>
+        <text x="666" y="110" font-size="10" fill="#64748b" text-anchor="middle">110M</text>
+      </svg>
+      <div class="mini-note">Most of the 30 Mb block looks normal—only the narrow ~98–101M core sparks multi-color spikes on both GEDmatch tools.</div>
+
+      <div class="tool-grid">
+        <div class="tool-box">
+          <div class="t-name">AncestryDNA 2026</div>
+          Bridges <em>Taiwan &amp; SE China</em> right into <em>Pearl River &amp; Lingnan Coast</em> (which continues through Chr 11–12).
+        </div>
+        <div class="tool-box">
+          <div class="t-name">Dodecad K12b</div>
+          Normal blue/yellow across most of 82–112M, except an <em>East_African</em> spike just left of 100M followed by <em>Siberian</em> (~100–104M).
+        </div>
+        <div class="tool-box">
+          <div class="t-name">HarappaWorld</div>
+          Same <strong>~98.5–101M</strong> cluster (<em>E-African, SW-Asian, American, W-African</em>), followed by <em>Siberian</em> (~100–104M) and small <em>S-Indian / SE-Asian</em>.
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- GEDMATCH GENOME-WIDE & ORACLE -->
+  <section id="gedmatch">
+    <div class="sec-kicker">Genome-Wide Context &bull; 149,384 SNPs</div>
+    <h2>GEDmatch Overall Breakdown &amp; Oracle Matches</h2>
+
+    <div class="two-col">
+      <!-- Dodecad K12b Donut -->
+      <div class="chart-panel">
+        <h3>Dodecad K12b</h3>
+        <div class="donut-wrap">
+          <svg width="136" height="136" viewBox="0 0 136 136" aria-label="Dodecad K12b Donut Chart">
+            <circle cx="68" cy="68" r="50" fill="none" stroke="#e2e8f0" stroke-width="22"/>
+            <!-- Circumference = 314.16 -->
+            <!-- East_Asian 53.62% = 168.45 -->
+            <circle cx="68" cy="68" r="50" fill="none" stroke="#1b9aaa" stroke-width="22"
+                    stroke-dasharray="168.45 314.16" transform="rotate(-90 68 68)"/>
+            <!-- Southeast_Asian 45.70% = 143.57 -->
+            <circle cx="68" cy="68" r="50" fill="none" stroke="#e05a4f" stroke-width="22"
+                    stroke-dasharray="143.57 314.16" stroke-dashoffset="-168.45" transform="rotate(-90 68 68)"/>
+            <!-- Trace 0.69% = 2.17 -->
+            <circle cx="68" cy="68" r="50" fill="none" stroke="#d97706" stroke-width="22"
+                    stroke-dasharray="2.17 314.16" stroke-dashoffset="-312.02" transform="rotate(-90 68 68)"/>
+            <text x="68" y="64" text-anchor="middle" font-size="16" font-weight="800" fill="#123249">99.3%</text>
+            <text x="68" y="80" text-anchor="middle" font-size="9.5" fill="#52606d">East + SE Asian</text>
+          </svg>
+          <ul class="stat-list">
+            <li><span class="stat-name"><span class="swatch" style="background:#1b9aaa"></span>East_Asian</span><span class="stat-val">53.62%</span></li>
+            <li><span class="stat-name"><span class="swatch" style="background:#e05a4f"></span>Southeast_Asian*</span><span class="stat-val">45.70%</span></li>
+            <li><span class="stat-name"><span class="swatch" style="background:#16a34a"></span>South_Asian</span><span class="stat-val">0.35%</span></li>
+            <li><span class="stat-name"><span class="swatch" style="background:#d97706"></span>East_African</span><span class="stat-val">0.20%</span></li>
+            <li><span class="stat-name"><span class="swatch" style="background:#0d9488"></span>Southwest_Asian</span><span class="stat-val">0.14%</span></li>
+          </ul>
+        </div>
+        <p class="muted" style="margin-top:10px;font-size:12.5px;">
+          *In Dodecad K12b, “Southeast_Asian” does <em>not</em> mean half of your family is from modern Southeast Asia—it reflects ancient Southern East Asian ancestry shared across Taiwan, Fujian, and Guangdong. <strong>NW African, N European, Siberian, and Sub-Saharan are all 0.00%.</strong>
+        </p>
+      </div>
+
+      <!-- Dodecad K7b Donut -->
+      <div class="chart-panel">
+        <h3>Dodecad K7b</h3>
+        <div class="donut-wrap">
+          <svg width="136" height="136" viewBox="0 0 136 136" aria-label="Dodecad K7b Donut Chart">
+            <circle cx="68" cy="68" r="50" fill="none" stroke="#e2e8f0" stroke-width="22"/>
+            <!-- East_Asian 88.69% = 278.63 -->
+            <circle cx="68" cy="68" r="50" fill="none" stroke="#1b9aaa" stroke-width="22"
+                    stroke-dasharray="278.63 314.16" transform="rotate(-90 68 68)"/>
+            <!-- Siberian 10.36% = 32.55 -->
+            <circle cx="68" cy="68" r="50" fill="none" stroke="#e05a4f" stroke-width="22"
+                    stroke-dasharray="32.55 314.16" stroke-dashoffset="-278.63" transform="rotate(-90 68 68)"/>
+            <!-- Trace 0.99% = 3.11 -->
+            <circle cx="68" cy="68" r="50" fill="none" stroke="#d97706" stroke-width="22"
+                    stroke-dasharray="3.11 314.16" stroke-dashoffset="-311.18" transform="rotate(-90 68 68)"/>
+            <text x="68" y="64" text-anchor="middle" font-size="16" font-weight="800" fill="#123249">99.1%</text>
+            <text x="68" y="80" text-anchor="middle" font-size="9.5" fill="#52606d">East Asian + Sib.</text>
+          </svg>
+          <ul class="stat-list">
+            <li><span class="stat-name"><span class="swatch" style="background:#1b9aaa"></span>East_Asian</span><span class="stat-val">88.69%</span></li>
+            <li><span class="stat-name"><span class="swatch" style="background:#e05a4f"></span>Siberian*</span><span class="stat-val">10.36%</span></li>
+            <li><span class="stat-name"><span class="swatch" style="background:#16a34a"></span>South_Asian</span><span class="stat-val">0.78%</span></li>
+            <li><span class="stat-name"><span class="swatch" style="background:#d97706"></span>African</span><span class="stat-val">0.21%</span></li>
+          </ul>
+        </div>
+        <p class="muted" style="margin-top:10px;font-size:12.5px;">
+          *A typical ~10% ancient Northeast Asian component found in ordinary Han Chinese genomes. Note: sums slightly exceed 100% (100.01% / 100.04%) due to GEDmatch rounding.
+        </p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:22px;">Closest Modern Reference Populations (Dodecad K12b Oracle — lower distance = closer)</h3>
+    <div class="oracle-list">
+      <div class="oracle-row">
+        <span><strong>1. Han (HGDP)</strong></span>
+        <div class="oracle-bar-bg"><div class="oracle-bar-fill" style="width:9.3%"></div></div>
+        <span class="oracle-dist">1.93</span>
+      </div>
+      <div class="oracle-row">
+        <span>2. She (HGDP)</span>
+        <div class="oracle-bar-bg"><div class="oracle-bar-fill" style="width:17.2%"></div></div>
+        <span class="oracle-dist">3.56</span>
+      </div>
+      <div class="oracle-row">
+        <span>3. Tujia (HGDP)</span>
+        <div class="oracle-bar-bg"><div class="oracle-bar-fill" style="width:30.5%"></div></div>
+        <span class="oracle-dist">6.29</span>
+      </div>
+      <div class="oracle-row">
+        <span>4. CHS30 (Southern Han)</span>
+        <div class="oracle-bar-bg"><div class="oracle-bar-fill" style="width:30.7%"></div></div>
+        <span class="oracle-dist">6.34</span>
+      </div>
+      <div class="oracle-row">
+        <span>5. Miaozu (HGDP)</span>
+        <div class="oracle-bar-bg"><div class="oracle-bar-fill" style="width:32.2%"></div></div>
+        <span class="oracle-dist">6.64</span>
+      </div>
+      <div class="oracle-row">
+        <span>6. CHD30 (Southern/Overseas)</span>
+        <div class="oracle-bar-bg"><div class="oracle-bar-fill" style="width:38.3%"></div></div>
+        <span class="oracle-dist">7.91</span>
+      </div>
+      <div class="oracle-row">
+        <span class="muted">7. CHB30 (Beijing / North)</span>
+        <div class="oracle-bar-bg"><div class="oracle-bar-fill far" style="width:100%"></div></div>
+        <span class="oracle-dist" style="color:#64748b;">20.64</span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>About the Mixed-Mode Oracle (“2.7% Cambodian / 2.8% Malay”):</strong> Oracle simply uses small ~2–4% doses of southern neighbors as math ballast to lower the distance from <code>1.93</code> to <code>0.30</code> (for comparison, it also gets <code>0.54</code> using <em>55% Dai + 45% Japanese</em>). When <strong>Oracle-4</strong> drops the sub-1% traces, it reaches a <strong>0.000000 distance</strong> with purely Chinese/Vietnamese proxies (<code>50% Chinese_Dodecad + 25% CHS30 + 25% KHV30</code>), keeping <strong>Han_HGDP #1</strong>.
+    </div>
+  </section>
+
+  <!-- WHAT IT ACTUALLY MEANS -->
+  <section id="meaning">
+    <div class="sec-kicker">Interpretation</div>
+    <h2>Why “Rainbow Splatter” Does <em>Not</em> Mean 6 Secret Ancestors</h2>
+    <p>
+      Seeing <strong>Chr 7 (~151–155 Mb)</strong> and <strong>Chr 10 (~98–101 Mb)</strong> light up across AncestryDNA,
+      Dodecad K12b, <em>and</em> HarappaWorld proves those two stretches of DNA genuinely look unusual to reference models.
+      However, look at <em>how</em> they lit up:
+    </p>
+
+    <div class="vs-grid">
+      <div class="vs-card expected">
+        <h3>What a Real Recent Ancestor Looks Like</h3>
+        <div class="demo-bar">
+          <div style="width:35%;background:#2b7a9b"></div>
+          <div style="width:30%;background:#16a34a"></div>
+          <div style="width:35%;background:#2b7a9b"></div>
+        </div>
+        <p class="muted" style="font-size:13.5px;">
+          One clean, solid block matching the <strong>same single region</strong> across tools (e.g., solid South Asian in both Ancestry and GEDmatch).
+        </p>
+      </div>
+      <div class="vs-card actual">
+        <h3>What We Actually Saw (Chr 7 &amp; Chr 10)</h3>
+        <div class="demo-bar">
+          <div style="width:30%;background:#22c55e"></div>
+          <div style="width:7%;background:#b45309"></div>
+          <div style="width:6%;background:#5eead4"></div>
+          <div style="width:8%;background:#e879f9"></div>
+          <div style="width:6%;background:#2dd4bf"></div>
+          <div style="width:6%;background:#facc15"></div>
+          <div style="width:7%;background:#ef4444"></div>
+          <div style="width:30%;background:#22c55e"></div>
+        </div>
+        <p class="muted" style="font-size:13.5px;">
+          A noisy mashup of <strong>6–8 unrelated continents</strong> simultaneously (<em>Papuan + SW-Asian + Caucasian + NE-Euro + S-Indian + African + American</em>).
+        </p>
+      </div>
+    </div>
+
+    <h3>The 3 Most Realistic Explanations</h3>
+    <ol style="margin:8px 0 0;padding-left:20px;font-size:14.5px;">
+      <li style="margin-bottom:6px;"><strong>Divergent / unusual local haplotype:</strong> Those specific alleles simply don’t match standard modern East Asian reference panels well—so Ancestry wisely labels them <em>Unassigned</em>, while older sliding-window calculators guess wildly.</li>
+      <li style="margin-bottom:6px;"><strong>Shared chip or reference-panel quirks:</strong> Dodecad K12b and HarappaWorld share the same GEDmatch painting engine, overlapping Ancestry SNP markers, and early-2010s academic reference panels, so quirks in marker density or phasing can make both calculators misfire together.</li>
+      <li><strong>A tiny, very distant ancient trace:</strong> Possibly well under 0.5% and too short/shuffled over generations to ever resolve cleanly into one modern country.</li>
+    </ol>
+  </section>
+
+  <!-- FOR SISTER TO CHECK -->
+  <section id="sister">
+    <div class="sec-kicker">Optional Next Steps</div>
+    <h2>How Your Sister Can Compare Her Own Results</h2>
+    <p class="muted">
+      This is actually the single coolest remaining clue—and requires zero extra cost if she already tested on AncestryDNA!
+    </p>
+    <ul class="checklist">
+      <li>
+        <span class="step-num">1</span>
+        <div>
+          <strong>Compare these exact 3 spots on her DNPlay file</strong> (check <em>both</em> her <code>parent1</code> and <code>parent2</code>, since numbers can swap between siblings):
+          <br/><span class="muted">Chr 6: <strong>54–59%</strong> &nbsp;&bull;&nbsp; Chr 7: <strong>93–97%</strong> &nbsp;&bull;&nbsp; Chr 10: <strong>61–83%</strong></span>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">2</span>
+        <div>
+          <strong>Optional GEDmatch check:</strong> If she ever uploads to GEDmatch, look straight at <strong>Chr 7 (~151–155M)</strong> and <strong>Chr 10 (~98–101M)</strong>. If she inherited the same chromosome copy and gets the <em>exact same spikes</em>, it confirms a cleanly inherited haplotype from that parent!
+        </div>
+      </li>
+      <li>
+        <span class="step-num">3</span>
+        <div>
+          <strong>Wait for Ancestry’s next update (or try another company like 23andMe):</strong> Ancestry’s 2026 update produced unusually high Unassigned rates for millions of users, so future reference updates will likely smooth these tiny gaps out automatically.
+        </div>
+      </li>
+      <li>
+        <span class="step-num">4</span>
+        <div>
+          <strong>Privacy housekeeping:</strong> Once done exploring GEDmatch, double-check matching/opt-in privacy settings on the GEDmatch home page—or delete the uploaded kit if no longer needed.
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- GLOSSARY -->
+  <section id="glossary">
+    <div class="sec-kicker">Reference</div>
+    <h2>Quick Glossary</h2>
+    <details>
+      <summary>What are “windows” and <code>winPercs</code>?</summary>
+      <p>AncestryDNA splits all 22 non-sex chromosomes into 1,001 slices (“windows”) per parent—2,002 total. <code>winPercs</code> shows where a segment starts and ends as a decimal fraction of that chromosome (for example, <code>0.544–0.586</code> means roughly 54.4% to 58.6% along the chromosome).</p>
+    </details>
+    <details>
+      <summary>What does “Mb” mean?</summary>
+      <p><strong>Megabases</strong>—millions of DNA letters along a chromosome. Used by GEDmatch’s <code>M</code> axis (e.g., <code>90M</code>, <code>100M</code>, <code>150M</code>).</p>
+    </details>
+    <details>
+      <summary>What is an “Oracle Distance”?</summary>
+      <p>A math score measuring how close your DNA proportions are to a reference group’s average. Lower is closer: under <strong>2.0</strong> is a very close match (like <code>Han (HGDP) = 1.93</code>), while <strong>20+</strong> is far away (like Northern Han <code>CHB30 = 20.64</code>).</p>
+    </details>
+    <details>
+      <summary>Why are GEDmatch’s chromosome paintings zoomed in and colorful?</summary>
+      <p>GEDmatch checks tiny “sliding windows” of markers along each chromosome, mixing both parents together. When a tiny stretch looks odd compared to its ~2011–2013 reference groups, the window overreacts and splashes random colors—even when the whole-genome total for those regions is <strong>0.00%</strong>.</p>
+    </details>
+    <details>
+      <summary>Why don’t the Ancestry and GEDmatch labels match word-for-word?</summary>
+      <p>AncestryDNA uses modern, larger 2026 regional panels (like <em>Taiwan &amp; SE China</em>). GEDmatch’s free Dodecad and HarappaWorld calculators are older academic tools that split DNA into broader ancient components (like <em>East_Asian</em> vs. <em>Southeast_Asian</em> or <em>NE-Asian</em> vs. <em>SE-Asian</em>).</p>
+    </details>
+  </section>
+
+  <footer>
+    Report generated Dec 27, 2026 &bull; All personal identifiers (name, Ancestry test ID, and GEDmatch kit number) have been omitted for privacy.<br/>
+    Self-contained offline HTML report &mdash; safe to share with family or save as PDF.
+  </footer>
+</div>
+
+<script>
+  // Exact segment data extracted from dnplay-ancestry.txt (version 2026)
+  // Format: [startPercent, endPercent, regionCode, windowStart, windowEnd]
+  const REGION_META = {
+    "03505": { name: "Taiwan & Southeastern China", cls: "r03505", color: "#2b7a9b" },
+    "03605": { name: "Pearl River & Lingnan Coast", cls: "r03605", color: "#5b5ea6" },
+    "Unassigned": { name: "Unassigned", cls: "rUnass", color: "#d97706" }
+  };
+
+  // Approximate GRCh37 lengths (Mb) for helpful Mb estimate in tooltips
+  const CHR_LEN = {
+    1:249.3,2:243.2,3:198.0,4:191.2,5:180.9,6:171.1,7:159.1,8:146.4,9:141.2,10:135.5,
+    11:135.0,12:133.9,13:115.2,14:107.3,15:102.5,16:90.4,17:81.2,18:78.1,19:59.1,20:63.0,21:48.1,22:51.3
+  };
+
+  const DATA = {
+    1:  { p1: [[0.00413,0.99167,"03505",0,78]], p2: [[0.00413,0.99167,"03505",0,78]] },
+    2:  { p1: [[0.00014,0.99722,"03505",79,159]], p2: [[0.00014,0.99722,"03505",79,159]] },
+    3:  { p1: [[0.00032,0.99878,"03505",160,228]], p2: [[0.00032,0.99878,"03505",160,228]] },
+    4:  { p1: [[0.00037,0.99853,"03505",229,287]], p2: [[0.00037,0.99853,"03505",229,287]] },
+    5:  { p1: [[0.00021,0.99834,"03505",288,350]], p2: [[0.00021,0.99834,"03505",288,350]] },
+    6:  {
+      p1: [[0.0012,0.99829,"03505",351,415]],
+      p2: [[0.0012,0.54427,"03505",351,384],[0.54427,0.58575,"Unassigned",385,386],[0.58575,0.99829,"03505",387,415]]
+    },
+    7:  {
+      p1: [[0.00029,0.40582,"03505",416,440],[0.40582,0.65083,"03605",441,451],[0.65083,0.9979,"03505",452,469]],
+      p2: [[0.00029,0.93357,"03505",416,465],[0.93357,0.96815,"Unassigned",466,467],[0.96815,0.9979,"03505",468,469]]
+    },
+    8:  {
+      p1: [[0.00113,0.25298,"03505",470,490],[0.25298,0.36859,"03605",491,493],[0.36859,0.99915,"03505",494,528]],
+      p2: [[0.00113,0.99915,"03505",470,528]]
+    },
+    9:  { p1: [[0.00145,0.99171,"03505",529,579]], p2: [[0.00145,0.99171,"03505",529,579]] },
+    10: {
+      p1: [[0.001,0.99869,"03505",580,635]],
+      p2: [[0.001,0.60615,"03505",580,612],[0.60615,0.83007,"Unassigned",613,623],[0.83007,0.99869,"03605",624,635]]
+    },
+    11: {
+      p1: [[0.0015,0.99574,"03505",636,685]],
+      p2: [[0.0015,0.73264,"03605",636,669],[0.73264,0.7657,"03505",670,671],[0.7657,0.80916,"03605",672,673],[0.80916,0.99574,"03505",674,685]]
+    },
+    12: {
+      p1: [[0.00148,0.98822,"03505",686,735]],
+      p2: [[0.00148,0.03034,"03505",686,687],[0.03034,0.09651,"03605",688,691],[0.09651,0.98822,"03505",692,735]]
+    },
+    13: { p1: [[0.16761,0.99083,"03505",736,773]], p2: [[0.16761,0.99083,"03505",736,773]] },
+    14: { p1: [[0.19027,0.98678,"03505",774,807]], p2: [[0.19027,0.98678,"03505",774,807]] },
+    15: { p1: [[0.22216,0.97799,"03505",808,838]], p2: [[0.22216,0.97799,"03505",808,838]] },
+    16: { p1: [[0.00112,0.98252,"03505",839,869]], p2: [[0.00112,0.98252,"03505",839,869]] },
+    17: { p1: [[0.00065,0.96867,"03505",870,896]], p2: [[0.00065,0.96867,"03505",870,896]] },
+    18: { p1: [[0.00179,0.97464,"03505",897,928]], p2: [[0.00179,0.97464,"03505",897,928]] },
+    19: { p1: [[0.00452,0.99893,"03505",929,944]], p2: [[0.00452,0.99893,"03505",929,944]] },
+    20: { p1: [[0.001,0.99037,"03505",945,971]], p2: [[0.001,0.99037,"03505",945,971]] },
+    21: { p1: [[0.31612,0.9747,"03505",972,986]], p2: [[0.31612,0.9747,"03505",972,986]] },
+    22: { p1: [[0.33282,0.9656,"03505",987,1000]], p2: [[0.33282,0.9656,"03505",987,1000]] }
+  };
+
+  const grid = document.getElementById("chrGrid");
+  const ttDot = document.getElementById("ttDot");
+  const ttText = document.getElementById("ttText");
+
+  function showInfo(chr, parentLabel, seg) {
+    const [s, e, code, w1, w2] = seg;
+    const meta = REGION_META[code];
+    const mbStart = (s * CHR_LEN[chr]).toFixed(1);
+    const mbEnd = (e * CHR_LEN[chr]).toFixed(1);
+    const wCount = w2 - w1 + 1;
+    ttDot.style.background = meta.color;
+    ttText.innerHTML =
+      "<strong>Chr " + chr + " (" + parentLabel + ") &mdash; " + meta.name + "</strong>" +
+      " &nbsp;|&nbsp; Windows <code>" + w1 + "–" + w2 + "</code> (" + wCount + " win)" +
+      " &nbsp;|&nbsp; Span: " + (s * 100).toFixed(1) + "%–" + (e * 100).toFixed(1) + "%" +
+      " (~" + mbStart + "–" + mbEnd + " Mb)";
+  }
+
+  for (let chr = 1; chr <= 22; chr++) {
+    const info = DATA[chr];
+    const hasUnass = info.p2.some(s => s[2] === "Unassigned");
+    const row = document.createElement("div");
+    row.className = "chr-row" + (hasUnass ? " has-unassigned" : "");
+
+    const lbl = document.createElement("div");
+    lbl.className = "chr-label";
+    lbl.innerHTML = "Chr " + chr + (hasUnass ? ' <span style="color:#d97706;">&#9679;</span>' : "");
+
+    const pair = document.createElement("div");
+    pair.className = "chr-pair";
+
+    [["parent1", info.p1], ["parent2", info.p2]].forEach(([pLabel, segs]) => {
+      const track = document.createElement("div");
+      track.className = "chr-track";
+      track.title = "Chr " + chr + " — " + pLabel;
+      segs.forEach(seg => {
+        const [s, e, code] = seg;
+        const el = document.createElement("div");
+        el.className = "chr-seg " + REGION_META[code].cls;
+        el.style.left = (s * 100).toFixed(3) + "%";
+        el.style.width = Math.max((e - s) * 100, 0.8).toFixed(3) + "%";
+        el.addEventListener("mouseenter", () => showInfo(chr, pLabel, seg));
+        el.addEventListener("click", () => showInfo(chr, pLabel, seg));
+        track.appendChild(el);
+      });
+      pair.appendChild(track);
+    });
+
+    row.appendChild(lbl);
+    row.appendChild(pair);
+    grid.appendChild(row);
+  }
+</script>
+</body>
+</html>
